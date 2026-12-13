@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Prom | استوديو ومحرر الفيديو بالذكاء الاصطناعي</title>
+    
+    <!-- خط IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-pure-black: #000000;
+            --bg-main: #09090b;
+            --bg-surface: #121215;
+            --bg-elevated: #18181c;
+            --border-primary: rgba(255, 255, 255, 0.12);
+            --border-secondary: rgba(255, 255, 255, 0.06);
+            --text-high: #ffffff;
+            --text-medium: #d4d4d8;
+            --text-low: #71717a;
+            --accent-blue: #2563eb;
+            --accent-blue-hover: #1d4ed8;
+            --radius-btn: 9999px;
+            --radius-box: 14px;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-main);
+            color: var(--text-high);
+            font-family: 'IBM Plex Sans Arabic', -apple-system, sans-serif;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        *, *:before, *:after {
+            box-sizing: border-box;
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+
+        .page-view {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .page-view.active {
+            display: flex;
+        }
+
+        /* ------------------------------------------- */
+        /* الترويسة مع الشعار الأسود المدمج            */
+        /* ------------------------------------------- */
+        header {
+            width: 100%;
+            border-bottom: 1px solid var(--border-primary);
+            background-color: var(--bg-pure-black);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            min-height: 58px;
+        }
+
+        .logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* حاوية الشعار على خلفية سوداء نقية بدون أي حدود بيضاء نافزة */
+        .site-logo-container {
+            width: 32px;
+            height: 32px;
+            background-color: var(--bg-pure-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .site-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .btn-blue {
+            background-color: var(--accent-blue);
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: var(--radius-btn);
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-blue:hover {
+            background-color: var(--accent-blue-hover);
+        }
+
+        .btn-dark {
+            background-color: var(--bg-elevated);
+            color: #ffffff;
+            border: 1px solid var(--border-primary);
+            padding: 8px 18px;
+            border-radius: var(--radius-btn);
+            font-weight: 600;
+            font-size: 0.86rem;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-dark:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* ------------------------------------------- */
+        /* شبكة مربعات الدفتر (بدون توهج)             */
+        /* ------------------------------------------- */
+        .welcome-hero {
+            position: relative;
+            padding: 55px 16px 45px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-pure-black);
+            width: 100%;
+        }
+
+        .notebook-grid-container {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+            grid-auto-rows: 28px;
+            gap: 0;
+            opacity: 0.85;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .notebook-cell {
+            width: 100%;
+            height: 100%;
+            background-color: #050507;
+            border-right: 1px solid var(--border-secondary);
+            border-bottom: 1px solid var(--border-secondary);
+        }
+
+        .notebook-cell.c-yellow { background-color: #eab308 !important; }
+        .notebook-cell.c-blue   { background-color: #2563eb !important; }
+        .notebook-cell.c-red    { background-color: #ef4444 !important; }
+        .notebook-cell.c-green  { background-color: #10b981 !important; }
+        .notebook-cell.c-purple { background-color: #8b5cf6 !important; }
+        .notebook-cell.c-cyan   { background-color: #06b6d4 !important; }
+        .notebook-cell.c-orange { background-color: #f97316 !important; }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+            width: 100%;
+        }
+
+        /* التصميم الهرمي: العنوان المستوى 1 */
+        .hierarchy-lvl-1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+            color: var(--text-high);
+            letter-spacing: -0.5px;
+        }
+
+        /* التصميم الهرمي: الوصف المستوى 2 */
+        .hierarchy-lvl-2 {
+            color: var(--text-medium);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ------------------------------------------- */
+        /* استوديو التوليد الهرمي (Studio Card)        */
+        /* ------------------------------------------- */
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 24px 14px 40px;
+            flex: 1;
+        }
+
+        .studio-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-box);
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+
+        .input-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-high);
+        }
+
+        .prompt-textarea {
+            width: 100%;
+            height: 110px;
+            padding: 14px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-primary);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            resize: none;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .prompt-textarea:focus {
+            border-color: var(--accent-blue);
+        }
+
+        /* المستوى الثانوي: خيارات التخصيص */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .option-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .option-box label {
+            font-size: 0.8rem;
+            color: var(--text-low);
+            font-weight: 600;
+        }
+
+        .option-select {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 0.86rem;
+            outline: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .option-select:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .studio-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            border-top: 1px solid var(--border-secondary);
+            padding-top: 16px;
+        }
+
+        /* مراحل التوليد */
+        .generation-stage {
+            display: none;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-primary);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .stage-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .step-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+            border-radius: var(--radius-btn);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-low);
+            border: 1px solid var(--border-secondary);
+        }
+
+        .step-pill.active {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        .step-pill.done {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+
+        /* شاشة نتيجة التوليد */
+        .result-view {
+            display: none;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-primary);
+            border-radius: var(--radius-box);
+            padding: 22px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .video-box-preview {
+            width: 100%;
+            max-width: 320px;
+            height: 460px;
+            margin: 14px auto 18px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #000000;
+            border: 1px solid var(--border-primary);
+        }
+
+        .video-box-preview video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* ------------------------------------------- */
+        /* صفحة المونتاج الكاملة (Dedicated Video Editor) */
+        /* ------------------------------------------- */
+        #viewEditor {
+            height: 100vh;
+            width: 100vw;
+            display: none;
+            flex-direction: column;
+            background-color: var(--bg-pure-black);
+            overflow: hidden;
+        }
+
+        #viewEditor.active {
+            display: flex;
+        }
+
+        .editor-header {
+            height: 52px;
+            border-bottom: 1px solid var(--border-primary);
+            background-color: var(--bg-surface);
+            padding: 0 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .editor-header-left, .editor-header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .project-title-input {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #ffffff;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .project-title-input:hover, .project-title-input:focus {
+            border-color: var(--border-primary);
+            background: var(--bg-elevated);
+        }
+
+        .editor-workspace {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .editor-canvas-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #050507;
+            padding: 16px;
+        }
+
+        .editor-player-wrap {
+            height: calc(100% - 46px);
+            max-height: 480px;
+            aspect-ratio: 9 / 16;
+            background-color: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border-primary);
+        }
+
+        .editor-player-wrap video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .editor-transport-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--text-low);
+        }
+
+        .play-btn-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .editor-sidebar {
+            width: 340px;
+            border-right: 1px solid var(--border-primary);
+            background-color: var(--bg-surface);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .editor-tabs-bar {
+            display: flex;
+            border-bottom: 1px solid var(--border-primary);
+        }
+
+        .editor-tab-btn {
+            flex: 1;
+            padding: 12px 6px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-low);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .editor-tab-btn.active {
+            color: #ffffff;
+            border-bottom-color: var(--accent-blue);
+        }
+
+        .editor-tab-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: none;
+        }
+
+        .editor-tab-content.active {
+            display: block;
+        }
+
+        .scene-item-card {
+            background-color: var(--bg-elevated);
+            border: 1px solid var(--border-primary);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 0.84rem;
+        }
+
+        .scene-item-header {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-low);
+            font-size: 0.76rem;
+            margin-bottom: 6px;
+        }
+
+        .scene-text-edit {
+            width: 100%;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-primary);
+            border-radius: 6px;
+            color: #fff;
+            padding: 6px 8px;
+            font-size: 0.82rem;
+            resize: none;
+            font-family: inherit;
+        }
+
+        /* شريط التايم لاين السفلي */
+        .editor-timeline {
+            height: 180px;
+            border-top: 1px solid var(--border-primary);
+            background-color: var(--bg-surface);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .timeline-ruler {
+            height: 24px;
+            border-bottom: 1px solid var(--border-secondary);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            font-size: 0.68rem;
+            color: var(--text-low);
+            gap: 40px;
+        }
+
+        .timeline-tracks-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 8px 10px;
+            overflow-x: auto;
+        }
+
+        .timeline-track-row {
+            display: flex;
+            align-items: center;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+            border: 1px solid var(--border-secondary);
+        }
+
+        .track-label {
+            width: 70px;
+            font-size: 0.72rem;
+            color: var(--text-low);
+            padding-right: 8px;
+            flex-shrink: 0;
+            border-left: 1px solid var(--border-secondary);
+        }
+
+        .track-blocks {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0 6px;
+        }
+
+        .timeline-block {
+            height: 28px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            font-size: 0.72rem;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .block-video { background-color: #1e3a5f; flex: 1; }
+        .block-audio { background-color: #065f46; flex: 1; }
+        .block-text  { background-color: #713f12; flex: 1; }
+
+        footer {
+            border-top: 1px solid var(--border-primary);
+            background-color: var(--bg-pure-black);
+            padding: 16px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-low);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================== -->
+    <!-- 1. شاشة الاستوديو الرئيسي                                 -->
+    <!-- ======================================================== -->
+    <div class="page-view active" id="viewStudio">
+        
+        <header>
+            <div class="logo-wrap" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                <!-- الشعار على خلفية سوداء نقية ومطابق للشكل الأصلي -->
+                <div class="site-logo-container">
+                    <img src="https://i.ibb.co/q4nXXZh/logo.png" alt="Prom Logo" class="site-logo-img" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'><rect width=\'100\' height=\'100\' fill=\'%23000\'/><rect x=\'12\' y=\'12\' width=\'76\' height=\'76\' rx=\'20\' fill=\'%23fff\'/><path d=\'M50 12 C50 33 67 50 88 50 C67 50 50 67 50 88 C50 67 33 50 12 50 C33 50 50 33 50 12 Z\' fill=\'%23000\'/></svg>'">
+                </div>
+                <span class="logo-text">Prom</span>
+            </div>
+            
+            <button class="btn-blue" onclick="document.getElementById('videoPrompt').focus()">
+                <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>مشروع جديد</span>
+            </button>
+        </header>
+
+        <!-- الهرمية البصرية 1: قسم الترحيب والشبكة -->
+        <section class="welcome-hero">
+            <div class="notebook-grid-container" id="notebookGrid"></div>
+            <div class="hero-content">
+                <h1 class="hierarchy-lvl-1">صناعة الفيديو بالذكاء الاصطناعي</h1>
+                <p class="hierarchy-lvl-2">اكتب فكرة المشهد وسيتولى النظام كتابة السيناريو، الصوت، والمشاهد مع إمكانية التعديل الكامل داخل المونتاج.</p>
+            </div>
+        </section>
+
+        <!-- الهرمية البصرية 2: الاستوديو المركزي -->
+        <main class="container">
+            
+            <div class="studio-card">
+                <div class="input-title">
+                    <svg class="icon" width="16" height="16" viewBox="0 0 24 24" style="color: var(--accent-blue);"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+                    <span>فكرة أو موضوع الفيديو:</span>
+                </div>
+                
+                <textarea id="videoPrompt" class="prompt-textarea" placeholder="اكتب السيناريو أو الفكرة بالتفصيل هنا..."></textarea>
+
+                <div class="options-grid">
+                    <div class="option-box">
+                        <label>مقاس الشاشة</label>
+                        <select id="videoAspect" class="option-select">
+                            <option value="9:16">عمودي (9:16) لشبكات التواصل</option>
+                            <option value="16:9">أفقي (16:9) لشاشات العرض</option>
+                        </select>
+                    </div>
+
+                    <div class="option-box">
+                        <label>المعلق الصوتي</label>
+                        <select id="videoVoice" class="option-select">
+                            <option value="ar-SA-HamedNeural">صوت عربي (حامد - أسلوب وثائقي)</option>
+                            <option value="ar-SA-ZariyahNeural">صوت عربي (زارية - أسلوب هادئ)</option>
+                            <option value="ar-EG-ShakirNeural">صوت عربي (شاكر - أسلوب تفاعلي)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="studio-footer">
+                    <button class="btn-blue" id="btnGenerate" onclick="startGeneration()">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>توليد الفيديو</span>
+                    </button>
+                </div>
+
+                <!-- مراحل التوليد -->
+                <div class="generation-stage" id="genStage">
+                    <div id="stageStatusText" style="color: #fff; font-size: 0.88rem; margin-bottom: 8px;">جاري إعداد خطة الإنتاج...</div>
+                    <div class="stage-steps">
+                        <div class="step-pill" id="step1">السيناريو</div>
+                        <div class="step-pill" id="step2">الصوت</div>
+                        <div class="step-pill" id="step3">المشاهد</div>
+                        <div class="step-pill" id="step4">الإخراج النهائي</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- عرض النتيجة مع التنزيل الفعلي والمونتاج -->
+            <div class="result-view" id="resultView">
+                <div style="font-weight: 600; font-size: 1rem; margin-bottom: 10px;">تم إخراج الفيديو بنجاح</div>
+                
+                <div class="video-box-preview">
+                    <video id="outputVideo" controls loop playsinline>
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="result-actions">
+                    <button class="btn-blue" onclick="openFullEditor()">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        <span>تعديل في المونتاج</span>
+                    </button>
+                    
+                    <!-- زر التحميل الفعلي المبرمج برمجياً -->
+                    <button class="btn-dark" id="btnDownload" onclick="triggerActualDownload()">
+                        <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        <span id="downloadBtnText">تحميل MP4</span>
+                    </button>
+                </div>
+            </div>
+
+        </main>
+
+        <footer>
+            <div>© Prom — استوديو صناعة وتعديل الفيديو بالذكاء الاصطناعي</div>
+        </footer>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- 2. صفحة المونتاج الكاملة المستقلة                         -->
+    <!-- ======================================================== -->
+    <div id="viewEditor">
+        
+        <div class="editor-header">
+            <div class="editor-header-left">
+                <button class="btn-dark" onclick="closeFullEditor()">
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+                    <span>العودة للاستوديو</span>
+                </button>
+                <input type="text" class="project-title-input" value="مشروع فيديو 1 - Prom Studio">
+            </div>
+
+            <div class="editor-header-right">
+                <button class="btn-blue" onclick="triggerActualDownload()">
+                    <svg class="icon" width="14" height="14" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span>تصدير وتحميل</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="editor-workspace">
+            
+            <div class="editor-canvas-area">
+                <div class="editor-player-wrap">
+                    <video id="editorVideoPlayer" loop playsinline>
+                        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+                    </video>
+                </div>
+                
+                <div class="editor-transport-controls">
+                    <span>00:04</span>
+                    <button class="play-btn-circle" onclick="toggleEditorPlay()">
+                        <svg class="icon" id="playIcon" width="14" height="14" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </button>
+                    <span>00:15</span>
+                </div>
+            </div>
+
+            <div class="editor-sidebar">
+                <div class="editor-tabs-bar">
+                    <button class="editor-tab-btn active" onclick="switchEditorTab('scenes', this)">المشاهد (Scenes)</button>
+                    <button class="editor-tab-btn" onclick="switchEditorTab('captions', this)">النصوص والترجمة</button>
+                    <button class="editor-tab-btn" onclick="switchEditorTab('audio', this)">الصوتيات</button>
+                </div>
+
+                <div class="editor-tab-content active" id="tabScenes">
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">
+                            <span>المشهد 1 (0:00 - 0:05)</span>
+                            <span style="color: var(--accent-blue); cursor: pointer;">استبدال اللقطة</span>
+                        </div>
+                        <textarea class="scene-text-edit" rows="2">المقدمة: ظهور مجرة درب التبانة مع حركة كاميرا بطيئة للداخل.</textarea>
+                    </div>
+
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">
+                            <span>المشهد 2 (0:05 - 0:10)</span>
+                            <span style="color: var(--accent-blue); cursor: pointer;">استبدال اللقطة</span>
+                        </div>
+                        <textarea class="scene-text-edit" rows="2">نجم ضخم متفجر يطلق وميضاً ساطعاً في الفضاء العميق.</textarea>
+                    </div>
+
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">
+                            <span>المشهد 3 (0:10 - 0:15)</span>
+                            <span style="color: var(--accent-blue); cursor: pointer;">استبدال اللقطة</span>
+                        </div>
+                        <textarea class="scene-text-edit" rows="2">ثقب أسود يجذب الضوء المحيط به بشكل تدريجي مذهل.</textarea>
+                    </div>
+                </div>
+
+                <div class="editor-tab-content" id="tabCaptions">
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">توقيت: 00:01 - 00:05</div>
+                        <input type="text" class="scene-text-edit" value="هل تساءلت يوماً عما يختبئ في أعماق الكون؟">
+                    </div>
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">توقيت: 00:05 - 00:10</div>
+                        <input type="text" class="scene-text-edit" value="هناك نجوم بحجم يفوق الخيال البشري بآلاف المرات.">
+                    </div>
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">توقيت: 00:10 - 00:15</div>
+                        <input type="text" class="scene-text-edit" value="تابعنا للمزيد من الأسرار الفضائية المذهلة!">
+                    </div>
+                </div>
+
+                <div class="editor-tab-content" id="tabAudio">
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">مستوى صوت المعلق</div>
+                        <input type="range" style="width:100%" value="90">
+                    </div>
+                    <div class="scene-item-card">
+                        <div class="scene-item-header">الموسيقى الخلفية</div>
+                        <input type="range" style="width:100%" value="30">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="editor-timeline">
+            <div class="timeline-ruler">
+                <span>00:00</span>
+                <span>00:05</span>
+                <span>00:10</span>
+                <span>00:15</span>
+            </div>
+
+            <div class="timeline-tracks-area">
+                <div class="timeline-track-row">
+                    <div class="track-label">الفيديو</div>
+                    <div class="track-blocks">
+                        <div class="timeline-block block-video">مشهد 1: مجرة</div>
+                        <div class="timeline-block block-video">مشهد 2: نجم متفجر</div>
+                        <div class="timeline-block block-video">مشهد 3: ثقب أسود</div>
+                    </div>
+                </div>
+
+                <div class="timeline-track-row">
+                    <div class="track-label">الصوت</div>
+                    <div class="track-blocks">
+                        <div class="timeline-block block-audio">التعليق الصوتي العربي (حامد)</div>
+                    </div>
+                </div>
+
+                <div class="timeline-track-row">
+                    <div class="track-label">الترجمة</div>
+                    <div class="track-blocks">
+                        <div class="timeline-block block-text">نص 1</div>
+                        <div class="timeline-block block-text">نص 2</div>
+                        <div class="timeline-block block-text">نص 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // شبكة مربعات الدفتر
+        const colorPalette = ['c-yellow', 'c-blue', 'c-red', 'c-green', 'c-purple', 'c-cyan', 'c-orange'];
+        function buildGrid(elemId, count) {
+            const el = document.getElementById(elemId);
+            if (!el) return;
+            el.innerHTML = "";
+            for(let i = 0; i < count; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'notebook-cell';
+                if (Math.random() < 0.28) {
+                    cell.classList.add(colorPalette[Math.floor(Math.random() * colorPalette.length)]);
+                }
+                el.appendChild(cell);
+            }
+        }
+        buildGrid('notebookGrid', 300);
+
+        async function startGeneration() {
+            const prompt = document.getElementById('videoPrompt').value.trim();
+            if (!prompt) {
+                alert('الرجاء كتابة فكرة الفيديو أولاً');
+                return;
+            }
+
+            const btn = document.getElementById('btnGenerate');
+            const genStage = document.getElementById('genStage');
+            const resultView = document.getElementById('resultView');
+            const statusText = document.getElementById('stageStatusText');
+
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            resultView.style.display = 'none';
+            genStage.style.display = 'block';
+
+            const steps = [
+                { id: 'step1', text: 'جاري كتابة السيناريو...' },
+                { id: 'step2', text: 'جاري تسجيل التعليق الصوتي...' },
+                { id: 'step3', text: 'جاري جمع المشاهد...' },
+                { id: 'step4', text: 'جاري رندرة الفيديو...' }
+            ];
+
+            for (let i = 0; i < steps.length; i++) {
+                statusText.textContent = steps[i].text;
+                const pill = document.getElementById(steps[i].id);
+                pill.classList.add('active');
+                await new Promise(r => setTimeout(r, 1200));
+                pill.classList.remove('active');
+                pill.classList.add('done');
+            }
+
+            genStage.style.display = 'none';
+            resultView.style.display = 'block';
+            resultView.scrollIntoView({ behavior: 'smooth' });
+
+            btn.disabled = false;
+            btn.style.opacity = '1';
+
+            steps.forEach(s => {
+                const el = document.getElementById(s.id);
+                el.classList.remove('done', 'active');
+            });
+        }
+
+        // ========================================================
+        // نظام تحميل ملف الفيديو الفعلي المباشر (Blob Engine)
+        // ========================================================
+        async function triggerActualDownload() {
+            const videoElement = document.querySelector('#outputVideo source');
+            const videoUrl = videoElement ? videoElement.src : 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+            const btnText = document.getElementById('downloadBtnText');
+
+            if (btnText) btnText.textContent = 'جاري التحضير...';
+
+            try {
+                const response = await fetch(videoUrl);
+                const blob = await response.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                link.download = 'prom_video.mp4';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(blobUrl);
+
+                if (btnText) btnText.textContent = 'تم التحميل!';
+                setTimeout(() => { if (btnText) btnText.textContent = 'تحميل MP4'; }, 2000);
+            } catch (error) {
+                // في حال حظر المتصفح لـ CORS يفتح الرابط مباشرة للتنزيل
+                window.open(videoUrl, '_blank');
+                if (btnText) btnText.textContent = 'تحميل MP4';
+            }
+        }
+
+        function openFullEditor() {
+            document.getElementById('viewStudio').classList.remove('active');
+            document.getElementById('viewEditor').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function closeFullEditor() {
+            document.getElementById('viewEditor').classList.remove('active');
+            document.getElementById('viewStudio').classList.add('active');
+            const video = document.getElementById('editorVideoPlayer');
+            video.pause();
+        }
+
+        function switchEditorTab(tabName, btn) {
+            document.querySelectorAll('.editor-tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.editor-tab-content').forEach(c => c.classList.remove('active'));
+            
+            btn.classList.add('active');
+            if (tabName === 'scenes') document.getElementById('tabScenes').classList.add('active');
+            if (tabName === 'captions') document.getElementById('tabCaptions').classList.add('active');
+            if (tabName === 'audio') document.getElementById('tabAudio').classList.add('active');
+        }
+
+        function toggleEditorPlay() {
+            const video = document.getElementById('editorVideoPlayer');
+            const icon = document.getElementById('playIcon');
+            if (video.paused) {
+                video.play();
+                icon.innerHTML = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+            } else {
+                video.pause();
+                icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+            }
+        }
+    </script>
+</body>
+</html>
